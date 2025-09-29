@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Marksheet</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 600px;
+      background: #b6dc92;
+      box-shadow: 0 4px 12px rgba(127, 20, 20, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #483434;
+    }
+
+    th {
+      background: #ce4df1;
+      color: rgb(21, 6, 6);
+    }
+
+    tr:hover {
+      background: #e25db5;
+    }
+
+    .total {
+      font-weight: bold;
+      background: #9492db;
+    }
+
+    .percentage {
+      font-weight: bold;
+      background: #429edc;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="marksheet"></div>
+
+  <script>
+    // Sample data
+    const student = {
+      name: "John Doe",
+      roll: 101,
+      subjects: {
+        Math: 85,
+        Science: 92,
+        English: 78,
+        History: 88,
+        Computer: 95
+      }
+    };
+
+    // Calculate total & percentage
+    const marks = Object.values(student.subjects);
+    const total = marks.reduce((sum, mark) => sum + mark, 0);
+    const percentage = (total / (marks.length * 100) * 100).toFixed(2);
+
+    // Create table HTML
+    let table = `
+      <table>
+        <tr>
+          <th colspan="2">Student Marksheet</th>
+        </tr>
+        <tr>
+          <td><b>Name</b></td>
+          <td>${student.name}</td>
+        </tr>
+        <tr>
+          <td><b>Roll No</b></td>
+          <td>${student.roll}</td>
+        </tr>
+        <tr>
+          <th>Subject</th>
+          <th>Marks</th>
+        </tr>
+    `;
+
+    for (const [subject, mark] of Object.entries(student.subjects)) {
+      table += `
+        <tr>
+          <td>${subject}</td>
+          <td>${mark}</td>
+        </tr>
+      `;
+    }
+
+    table += `
+        <tr class="total">
+          <td>Total</td>
+          <td>${total}</td>
+        </tr>
+        <tr class="percentage">
+          <td>Percentage</td>
+          <td>${percentage}%</td>
+        </tr>
+      </table>
+    `;
+
+    // Display in the div
+    document.getElementById("marksheet").innerHTML = table;
+  </script>
+
+</body>
+</html>
